@@ -1,0 +1,173 @@
+# ─────────────────────────────────────────────────────────────
+# .pylintrc — Beginner-Friendly AI/ML Project Configuration
+# Generated with AI assistance and manually reviewed
+# Project: Python AI/ML Onboarding Kit
+# Python Version: 3.11
+# ─────────────────────────────────────────────────────────────
+
+
+[MASTER]
+
+# Number of parallel jobs to run pylint
+# 0 = auto-detect based on your CPU cores
+jobs=1
+
+# Files or directories to ignore completely
+# Ignoring venv so pylint does not scan installed packages
+ignore=onboarding_env,__pycache__,.git
+
+# File extensions pylint should check
+extension-pkg-whitelist=numpy
+
+
+[MESSAGES CONTROL]
+
+# ── DISABLED RULES ──────────────────────────────────────────
+# These rules are disabled because they are too strict
+# or confusing for beginners learning Python
+
+disable=
+    # Disabled: requires module-level docstring on every file
+    # Too strict for small beginner scripts
+    missing-module-docstring,
+
+    # Disabled: warns when a class has too few public methods
+    # Beginners often write simple single-purpose classes
+    too-few-public-methods,
+
+    # Disabled: warns when function has too many arguments
+    # Beginners need flexibility while learning design patterns
+    too-many-arguments,
+
+    # Disabled: warns about catching broad Exception class
+    # Beginners learn specific exceptions later
+    broad-except,
+
+    # Disabled: warns about imports not at top of file
+    # onboard.py imports requests inside a function intentionally
+    import-outside-toplevel,
+
+    # Disabled: warns when using global variables
+    # Acceptable at beginner level
+    global-statement,
+
+    # Disabled: warns about lines that are too long
+    # Black formatter handles this automatically at 88 chars
+    line-too-long,
+
+    # Disabled: warns about TODO comments in code
+    # Beginners should be encouraged to leave notes
+    fixme,
+
+    # Disabled: warns about duplicate code blocks
+    # Not relevant for small beginner projects
+    duplicate-code
+
+
+# ── ENABLED RULES ────────────────────────────────────────────
+# These important rules stay ON — they teach good habits
+
+# ENABLED: undefined-variable    → catches typos in var names
+# ENABLED: unused-variable       → catches forgotten variables
+# ENABLED: unused-import         → catches unnecessary imports
+# ENABLED: syntax-error          → catches broken code
+# ENABLED: missing-function-docstring → encourages documentation
+
+
+[FORMAT]
+
+# Maximum line length — matches Black formatter default
+# Black automatically formats to 88 characters
+max-line-length=88
+
+# Expected indentation — 4 spaces as per PEP 8
+indent-string='    '
+
+# Maximum number of lines in a single file
+# Keeping low encourages beginners to split large files
+max-module-lines=300
+
+
+[BASIC]
+
+# ── NAMING CONVENTIONS ───────────────────────────────────────
+
+# Allow these short variable names that are common in ML/AI:
+# X, y   → feature matrix and target vector in ML
+# df     → pandas DataFrame
+# lr     → learning rate
+# ax     → matplotlib axes
+# n, i, j, k → loop counters
+# v      → version info (used in check_version)
+good-names=i,j,k,n,v,X,y,df,lr,ax,ex,_
+
+# Function names must follow snake_case pattern
+# Example: check_version ✓   checkVersion ✗
+function-rgx=[a-z_][a-z0-9_]{2,50}$
+
+# Variable names must follow snake_case pattern
+variable-rgx=[a-z_][a-z0-9_]{0,30}$
+
+# Argument names must follow snake_case pattern
+argument-rgx=[a-z_][a-z0-9_]{0,30}$
+
+# Class names must follow PascalCase pattern
+# Example: MyClass ✓   my_class ✗
+class-rgx=[A-Z_][a-zA-Z0-9]+$
+
+# Constant names must be UPPER_SNAKE_CASE
+# Example: MAX_RETRIES ✓   maxRetries ✗
+const-rgx=(([A-Z_][A-Z0-9_]*)|(__.*__))$
+
+
+[DESIGN]
+
+# ── COMPLEXITY LIMITS ────────────────────────────────────────
+# These limits are relaxed for beginners
+# They will be tightened as skills improve
+
+# Maximum number of arguments a function can have
+# Default is 5 — relaxed to 8 for beginners
+max-args=8
+
+# Maximum number of local variables in a function
+# Default is 15 — relaxed to 20 for beginners
+max-locals=20
+
+# Maximum number of return statements in a function
+max-returns=6
+
+# Maximum number of branches (if/else) in a function
+# Relaxed slightly for beginners
+max-branches=15
+
+# Maximum number of statements in a function body
+max-statements=50
+
+# Maximum number of attributes a class can have
+max-attributes=10
+
+
+[SIMILARITIES]
+
+# Minimum lines to consider as duplicate code
+# Set high so beginners are not penalized for similar patterns
+min-similarity-lines=10
+
+# Ignore import statements when checking for duplicates
+ignore-imports=yes
+
+# Ignore docstrings when checking for duplicates
+ignore-docstrings=yes
+
+
+[REPORTS]
+
+# Show full report at the end including statistics
+reports=yes
+
+# Display a score out of 10 at the end
+score=yes
+
+# Show a summary of messages by category
+msg-template={path}:{line}: [{msg_id}({symbol})] {msg}
